@@ -7,7 +7,7 @@ h3{font-size:1.17em;line-height:normal;margin:1em 0;font-weight:bold}
 h4{font-size:1em;line-height:normal;margin:1.33em 0;font-weight:bold}
 p{margin:1em 0}
 ul,ol{margin:1em 0;padding-left:40px}
-img{max-width:none;vertical-align:baseline;display:inline}
+img{max-width:none;vertical-align:baseline;display:inline;margin-right:0}
 blockquote{margin:1em 40px;padding:0;border-left:0;font-size:inherit;line-height:inherit}
 label{display:inline;margin-bottom:0;font-weight:inherit}
 .w-inline-block{max-width:none}
