@@ -13,6 +13,17 @@
 
     // Book a call + menu button grouped on the right
     var cta = box.querySelector('[data-bc~="b"]');
+
+    // Service pages set the component's Link prop to /contact?s=<service>. Carry that to the list's
+    // Contact link too, and mark Services as the current section (desktop list and mobile menu).
+    var ctaHref = cta && cta.getAttribute('href') || '';
+    if (/^\/contact\?s=/.test(ctaHref)) {
+      list.querySelectorAll('a').forEach(function (a) {
+        var h = a.getAttribute('href') || '';
+        if (h === '/contact') a.setAttribute('href', ctaHref);
+        if (h === '/services' && !list.querySelector('[aria-current="page"]')) a.setAttribute('aria-current', 'true');
+      });
+    }
     var actions = document.createElement('div');
     actions.className = 'site-nav_actions';
     if (cta) { cta.parentNode.insertBefore(actions, cta); actions.appendChild(cta); } else { box.appendChild(actions); }
@@ -39,9 +50,10 @@
       li.className = 'site-nav_menu-item';
       var a = document.createElement('a');
       a.href = src.getAttribute('href');
-      var cur = src.getAttribute('aria-current') === 'page' || src.classList.contains('cur') || src.classList.contains('w--current');
+      var ac = src.getAttribute('aria-current');
+      var cur = !!ac || src.classList.contains('cur') || src.classList.contains('w--current');
       a.className = 'site-nav_menu-link' + (cur ? ' is-current' : '');
-      if (cur) a.setAttribute('aria-current', 'page');
+      if (cur) a.setAttribute('aria-current', ac || 'page');
       var t = document.createElement('span'); t.className = 'site-nav_menu-text'; t.textContent = (src.getAttribute('aria-label') || src.textContent).trim();
       var n = document.createElement('span'); n.className = 'site-nav_menu-number'; n.setAttribute('aria-hidden', 'true');
       n.textContent = (i < 9 ? '0' : '') + (i + 1);
