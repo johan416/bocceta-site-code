@@ -42,7 +42,7 @@
       var cur = src.getAttribute('aria-current') === 'page' || src.classList.contains('cur') || src.classList.contains('w--current');
       a.className = 'site-nav_menu-link' + (cur ? ' is-current' : '');
       if (cur) a.setAttribute('aria-current', 'page');
-      var t = document.createElement('span'); t.className = 'site-nav_menu-text'; t.textContent = src.textContent.trim();
+      var t = document.createElement('span'); t.className = 'site-nav_menu-text'; t.textContent = (src.getAttribute('aria-label') || src.textContent).trim();
       var n = document.createElement('span'); n.className = 'site-nav_menu-number'; n.setAttribute('aria-hidden', 'true');
       n.textContent = (i < 9 ? '0' : '') + (i + 1);
       a.appendChild(t); a.appendChild(n); li.appendChild(a); ul.appendChild(li); items.push(li);
@@ -88,7 +88,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) set(false, true); });
     var onMq = function () { if (!mq.matches) set(false); };
     if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
-    window.addEventListener('pageshow', function () { set(false); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); }); // back/forward cache only
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
