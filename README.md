@@ -1,14 +1,11 @@
 # bocceta-site-code
 
-Styles, scripts and assets for the Bocceta Studio Webflow site, served through jsDelivr.
+Page scripts for the Bocceta Studio Webflow site, served through jsDelivr.
 
-- `code/webflow-reset.css`: neutralises Webflow's element defaults. Load first.
-- `code/global.css`, `code/global.js`: shared by every inner page.
-- `code/pages/<page>.css|js`: page styles and behaviour. Load after the global files.
-- `assets/`: logo.
+One file per page, loaded from the page's footer custom code:
 
-The rules are the approved kit's, unchanged; only class names follow Finsweet Client-First
-(`b brand` → `bs_button is-brand`, `.rv` → `.is-reveal`, …) to match the classes in Webflow.
-`code/pages/home.*` is a byte-identical copy of the approved Home (locked).
+- `home.js`, `services.js`, `ai-strategy.js`, `ai-agents.js`, `custom-ai-solutions.js`,
+  `ai-integration.js`, `digital-experiences.js`, `studio.js`, `insights.js`, `article.js`,
+  `contact.js`, `legal.js` (Privacy and Terms)
 
-Reference a pinned tag: `https://cdn.jsdelivr.net/gh/johan416/bocceta-site-code@vX.Y.Z/code/<file>`.
+URL: `https://cdn.jsdelivr.net/gh/johan416/bocceta-site-code@<version>/<file>.js`
